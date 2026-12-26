@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Next.js and TypeScript
+/.next/
+/out/
+/build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local previews and test output
+/.theme-test/
+/coverage/
+
+# Environment variables and private keys
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# Deployment settings and logs
+/.vercel/
+*.log
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

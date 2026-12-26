@@ -1,0 +1,89 @@
+﻿.panel {
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 2rem;
+  background:
+    radial-gradient(ellipse at 12% 100%, var(--accent-glow), transparent 56%),
+    linear-gradient(125deg, var(--glass-bg), var(--surface));
+  backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: var(--glass-shadow);
+}
+
+.viewport {
+  overflow: clip;
+  padding-block: clamp(1.25rem, 2vw, 2rem) clamp(1.5rem, 3vw, 3rem);
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: drift 40s linear infinite;
+}
+
+.strip {
+  display: flex;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+
+.frame {
+  min-width: 0;
+  height: clamp(210px, 28vw, 440px);
+  flex: none;
+  cursor: zoom-in;
+  padding: 7px;
+  background: linear-gradient(145deg, #ffffff30, #ffffff08);
+  border: 1px solid var(--border-strong);
+  border-radius: 1.5rem;
+  box-shadow: inset 0 1px 0 #ffffff38, 0 8px 18px #0002;
+  transition: transform 240ms ease, border-color 240ms ease;
+}
+
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+@keyframes drift {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.track[data-paused="true"],
+.panel:has(+ dialog[open]) .track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .viewport:hover .track { animation-play-state: paused; }
+  .frame:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+  }
+}
+
+/* Keep keyboard navigation in a single, naturally scrollable set of photos. */
+.viewport:has(.frame:focus-visible) {
+  overflow-x: auto;
+  mask-image: none;
+}
+.viewport:has(.frame:focus-visible) .track { animation: none; }
+.viewport:has(.frame:focus-visible) .strip:last-child { display: none; }
+.frame:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport { overflow-x: auto; mask-image: none; }
+  .track { animation: none; }
+  .strip:last-child { display: none; }
+  .frame { transition: none; }
+  .frame:hover { transform: none; }
+}
+
+:global(.light) .panel {
+  background: linear-gradient(130deg, #fff, #fff2ee 65%, #fbfafa);
+  border-color: var(--border-strong);
+}
+:global(.light) .frame { background: white; }
