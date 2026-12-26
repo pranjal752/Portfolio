@@ -1,0 +1,106 @@
+﻿.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: clamp(25rem, 53svh, 39rem);
+  padding: clamp(1.5rem, 5vw, 5rem);
+  color: white;
+  background: radial-gradient(ellipse at 80% 60%, #711909, transparent 48%),
+    linear-gradient(120deg, #0b0b10 25%, #210e10 100%);
+}
+
+.cover::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background-image: radial-gradient(#ffffff35 1px, transparent 1px);
+  background-size: 20px 20px;
+  mask-image: linear-gradient(90deg, transparent 28%, black);
+}
+
+.art {
+  position: absolute;
+  z-index: -1;
+  width: 46%;
+  right: 2%;
+  top: 50%;
+  transform: translateY(-50%);
+  max-height: 96%;
+  filter: drop-shadow(0 14px 22px #ff270038);
+}
+
+.copy { max-width: 56%; }
+.role {
+  font-size: clamp(3.25rem, 7.5vw, 7.75rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -.065em;
+  margin: 2rem 0 1rem;
+}
+
+@media (max-width: 46rem) {
+  .cover {
+    align-items: flex-end;
+    padding-top: 10rem;
+    background: radial-gradient(ellipse at 80% 15%, #65180e, transparent 50%), #100d11;
+  }
+  .art {
+    width: min(65%, 16rem);
+    top: 0;
+    right: -2%;
+    transform: none;
+  }
+  .copy { max-width: 100%; }
+  .role { font-size: clamp(2.75rem, 12vw, 4rem); }
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right 49%;
+}
+
+.cover:has(.backdrop) {
+  min-height: max(26rem, min(45vw, 45rem));
+  background: #0a090d;
+}
+
+@media (max-width: 46rem) {
+  .cover:has(.backdrop) {
+    padding-top: clamp(13rem, 53vw, 22rem);
+  }
+  .backdrop {
+    height: clamp(15rem, 60vw, 25rem);
+    object-position: 80% 54%;
+    mask-image: linear-gradient(black 80%, transparent);
+  }
+}
+
+:global(.light) .cover:not(:has(.backdrop)) {
+  color: var(--ink);
+  background: radial-gradient(ellipse at 81% 58%, #ffc5b9, transparent 48%), #fff8f6;
+}
+:global(.light) .cover:not(:has(.backdrop))::before {
+  background-image: radial-gradient(#9f260f40 1px, transparent 1px);
+}
+:global(.light) .cover:not(:has(.backdrop)) .copy p:first-child,
+:global(.light) .cover:not(:has(.backdrop)) .copy p svg {
+  color: var(--accent);
+}
+:global(.light) .cover:not(:has(.backdrop)) .copy p:last-of-type {
+  color: var(--ink-secondary);
+}
+:global(.light) .cover:not(:has(.backdrop)) .copy a {
+  background: #ba2616;
+  border-color: transparent;
+}
+:global(.light) .cover:not(:has(.backdrop)) .copy a:hover {
+  background: #951709;
+}
