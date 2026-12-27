@@ -7,8 +7,7 @@ import {
   GitFork,
   Star,
   BookMarked,
-  Users,
-  Calendar,
+
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import {
@@ -75,7 +74,7 @@ export function GitHubSection() {
       const name = repo.language || "Other";
       counts[name] = (counts[name] || 0) + 1;
     }
-    return Object.entries(counts).map(([name, count]) => ({
+    return Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([name, count]) => ({
       name, pct: Math.round(count * 100 / repos.length),
       color: LANGUAGE_COLORS[name] || "var(--accent)"
     }));
@@ -105,55 +104,33 @@ export function GitHubSection() {
           </a>
         </div>
 
-        {/* Stat Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-6">
+        <dl className="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-9">
           {[
             {
-              label: "Public Repos",
+              label: "Public repositories",
               value: userStats.public_repos,
-              icon: <BookMarked className="w-4 h-4 text-red-500" />,
             },
             {
               label: "Followers",
               value: userStats.followers,
-              icon: <Users className="w-4 h-4 text-red-500" />,
             },
             {
-              label: userStats.public_repos > repos.length ? "Stars in recent repos" : "Stars Earned",
+              label: userStats.public_repos > repos.length ? "Stars in recent repos" : "Stars earned",
               value: repos.reduce((sum, repo) => sum + repo.stargazers_count, 0),
-              icon: <Star className="w-4 h-4 text-red-400" />,
             },
             {
               label: "Joined GitHub",
               value: PROFILE.githubStatsSnapshot.activeSince,
-              icon: <Calendar className="w-4 h-4 text-red-500" />,
             },
-          ].map((stat, idx) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.45, delay: idx * 0.06 }}
-            >
-              <SpotlightCard className="p-5 flex items-center justify-between gap-3">
-                <div>
-                  <p className="text-[11px] font-mono uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-                    {stat.label}
-                  </p>
-                  <p className="mt-1 text-2xl font-bold tracking-tight tabular-nums text-[var(--ink)]">
-                    {stat.value}
-                  </p>
-                </div>
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/12 border border-red-500/20">
-                  {stat.icon}
-                </span>
-              </SpotlightCard>
-            </motion.div>
+          ].map(stat => (
+            <div key={stat.label} className="flex flex-col-reverse gap-1">
+              <dt className="text-sm text-[var(--ink-secondary)]">{stat.label}</dt>
+              <dd className="text-3xl font-semibold tracking-tight tabular-nums">{stat.value}</dd>
+            </div>
           ))}
-        </div>
+        </dl>
 
-        {/* Heatmap + Language Breakdown */}
+        {/* Contributions + Language Breakdown */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -252,7 +229,7 @@ export function GitHubSection() {
                 </p>
               </div>
 
-              <div className="flex items-center justify-between text-[11px] font-mono text-[var(--ink-muted)] pt-3 border-t border-[var(--border)]">
+              <div className="flex items-center justify-between text-[11px] font-mono text-[var(--ink-muted)] flex-wrap gap-2">
                 <div className="flex items-center gap-3">
                   {repo.language && (
                     <span className="inline-flex items-center gap-1.5">

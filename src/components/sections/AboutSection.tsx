@@ -86,9 +86,10 @@ export function AboutSection({ screenshots }: { screenshots: Record<string, stri
         </article>
       </div>
       <div className={styles.notes}>
-        <p><strong>Currently building</strong> This portfolio in Next.js, with interactive project previews and a GitHub activity calendar.</p>
+        <p><strong>Currently building</strong> This portfolio in Next.js, with interactive project previews and a monthly GitHub activity chart.</p>
         <p><strong>Beyond coding</strong> I meet other developers at hackathons and work in teams on challenges like industrial maintenance at Hack Front.</p>
       </div>
     </section>
   );
 }
+
