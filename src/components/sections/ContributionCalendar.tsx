@@ -1,35 +1,36 @@
 ﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
-import { PROFILE } from "@/data/portfolio";
+import snapshot from "@/data/contributions.json";
 
 type Day = { date: string; count: number; level: number };
 const colors = ["var(--border)", "var(--activity-1)", "var(--activity-2)", "var(--activity-3)", "var(--activity-4)"];
 const month = new Intl.DateTimeFormat("en", { month: "short", timeZone: "UTC" });
 
 export function ContributionCalendar() {
-  const [days, setDays] = useState<Day[]>();
+  const [days, setDays] = useState<Day[]>(snapshot);
+  const through = days === snapshot ? snapshot[snapshot.length - 1].date : null;
   const [selected, select] = useState<Day>();
   const scroll = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const controller = new AbortController();
     fetch("/api/contributions", { signal: controller.signal })
-      .then(res => res.ok ? res.json() : [])
-      .then(setDays)
-      .catch(() => { if (!controller.signal.aborted) setDays([]); });
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (!controller.signal.aborted && Array.isArray(data) && data.length) setDays(data);
+      })
+      .catch(() => { /* Keep the dated snapshot when offline. */ });
     return () => controller.abort();
   }, []);
   useEffect(() => {
     if (scroll.current) scroll.current.scrollLeft = scroll.current.scrollWidth;
   }, [days]);
 
-  if (!days) return <p role="status">Loading GitHub activity…</p>;
-  if (!days.length) return <p>Calendar unavailable. <a className="underline" href={PROFILE.socials.github}>View activity on GitHub ↗</a></p>;
   const offset = new Date(days[0].date).getUTCDay();
   const weeks = Math.ceil((days.length + offset) / 7);
   return <>
     <h3 className="text-lg font-semibold tracking-tight">
-      {days.reduce((sum,d) => sum + d.count, 0)} contributions in the last year
+      {days.reduce((sum,d) => sum + d.count, 0)} contributions {through ? "in the year through " + through : "in the last year"}
     </h3>
     <div ref={scroll} className="overflow-x-auto py-4">
       <div className="grid gap-[3px] min-w-[630px] text-[10px] text-[var(--ink-secondary)]"

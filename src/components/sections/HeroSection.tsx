@@ -70,7 +70,7 @@ export function HeroSection({ ready, portrait, onOpenResume }: HeroProps) {
       <div className={styles.stage}>
         <Portrait src={portrait} />
         <motion.div className={styles.copy} initial={false}
-          animate={{ opacity: ready ? 1 : 0, y: ready || reduced ? 0 : 14 }}
+          animate={{ opacity: ready ? 1 : 0, y: ready ? 0 : 14 }}
           transition={{ duration: reduced ? 0 : 0.5 }}>
           <div className={styles.meta}>
             <span className={styles.status}>{PROFILE.availability}</span>

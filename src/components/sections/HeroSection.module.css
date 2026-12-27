@@ -18,9 +18,10 @@
 }
 
 .stage {
-  width: min(88%, 1104px);
+  width: 90%;
   margin: auto;
-  min-height: clamp(650px, 100svh, 960px);
+  min-height: 100vh;
+  min-height: 100dvh;
   padding: 112px 0 96px;
   display: grid;
   grid-template-columns: 57% 40%;
@@ -33,7 +34,7 @@
   grid-area: 1 / 2;
   perspective: 1000px;
   aspect-ratio: 1;
-  width: min(94%, 57svh);
+  width: min(94%, 62svh);
   justify-self: center;
   border-radius: 50%;
   box-shadow: 0 24px 80px -18px var(--accent-glow);
@@ -155,7 +156,7 @@
 }
 
 .copy h1 {
-  font-size: clamp(52px, 7.25vw, 91px);
+  font-size: clamp(52px, 7.25vw, 160px);
   line-height: 1.06;
   letter-spacing: -.07em;
   font-weight: 750;
@@ -170,7 +171,7 @@
 .copy h1 span, .role span { color: var(--accent-bright); }
 .role {
   text-wrap: balance;
-  font-size: clamp(17px, 1.92vw, 24px);
+  font-size: clamp(17px, 1.92vw, 40px);
   font-weight: 600;
   letter-spacing: -.035em;
 }
@@ -178,7 +179,7 @@
   max-width: 56ch;
   text-wrap: pretty;
   margin-top: 18px;
-  font-size: clamp(16px, 1.4vw, 18px);
+  font-size: clamp(16px, 1.4vw, 26px);
   line-height: 1.7;
   color: var(--ink-secondary);
 }
@@ -220,7 +221,6 @@
     width: 92%;
     padding: 125px 0 104px;
     gap: 36px;
-    min-height: 100svh;
   }
   .art {
     width: clamp(158px, 25svh, 220px);

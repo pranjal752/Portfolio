@@ -12,23 +12,25 @@ export function HackathonSection() {
   return (
     <section id="hackathons" className="portfolio-screen">
       <h2 className="mb-10 md:mb-14">
-        Hackathons<span className="text-red-500">.</span>
+        Hackathon journey<span className="text-red-500">.</span>
       </h2>
-      <div className="space-y-8 lg:space-y-12">
+      <div className="space-y-8 lg:space-y-12 border-l border-[var(--border-strong)] pl-5 sm:pl-9">
         {HACKATHONS.map(event => <EventGallery key={event.title} {...event} />)}
       </div>
     </section>
   );
 }
 
-function EventGallery({ title, location, photos }: (typeof HACKATHONS)[number]) {
+function EventGallery({ title, location, photos, milestone }: (typeof HACKATHONS)[number]) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState(0);
   const [paused, setPaused] = useState(false);
   const move = (step: number) => setSelected(i => (i + step + photos.length) % photos.length);
 
   return (
-    <article aria-label={title}>
+    <article aria-label={title} className="relative">
+      <span aria-hidden="true" className="absolute top-1.5 -left-[27px] sm:-left-[43px] size-3 rounded-full bg-[var(--accent)] ring-4 ring-[var(--bg)]" />
+      <p className="mb-3 text-sm leading-6 text-[var(--ink-secondary)]">{milestone}</p>
       <div className={styles.panel}>
         <div className="flex items-center justify-between gap-3 px-5 pt-6 sm:px-8 lg:px-10 lg:pt-9">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">

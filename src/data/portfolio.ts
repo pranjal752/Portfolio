@@ -384,6 +384,7 @@ export const PROJECT_SPOTLIGHT = {
 export const PROJECTS: ProjectItem[] = [
   {
     id: "vayu",
+    liveUrl: "https://vayu10.vercel.app",
     title: "VAYU 1.0",
     tagline: "Hyper-local Air Quality Intelligence Platform",
     description:
@@ -418,23 +419,23 @@ export const PROJECTS: ProjectItem[] = [
     workflow: [
       {
         label: "01",
-        title: "GPS-First Detection",
-        detail: "Automatically resolves the user's ward and fetches live station + satellite AQI telemetry.",
+        title: "Find local air quality readings",
+        detail: "VAYU uses GPS to identify the user?s ward and retrieve local air quality readings.",
       },
       {
         label: "02",
-        title: "Spatial Correlation",
-        detail: "Layers Mapbox & Leaflet heatmaps with NASA FIRMS fire hotspots and Sentinel Hub views.",
+        title: "Map nearby fires",
+        detail: "The map combines those readings with NASA FIRMS fire detections and Sentinel Hub imagery.",
       },
       {
         label: "03",
-        title: "AI Health Advisories",
-        detail: "Translates pollutant spikes into plain-language guidance using Gemini & Anthropic SDKs.",
+        title: "Explain changes to residents",
+        detail: "When pollution levels rise, residents get plain-language guidance based on the pollutants detected.",
       },
       {
         label: "04",
-        title: "Admin RBAC Portal",
-        detail: "Invite-only Super Admin and City Admin dashboards for monitoring, refresh, and response.",
+        title: "For city teams",
+        detail: "A separate dashboard lets authorized city administrators monitor conditions and refresh readings.",
       },
     ],
   },
@@ -450,7 +451,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "Full-Stack",
     featured: true,
     repoUrl: "https://github.com/pranjal752/Nebula-4-",
-    liveUrl: "https://nebula-nine-amber.vercel.app",
+
     accentFrom: "#d82b18",
     accentTo: "#f43f5e",
     visualType: "nebula",
@@ -467,28 +468,28 @@ export const PROJECTS: ProjectItem[] = [
     metrics: [
       { label: "Editor", value: "Monaco" },
       { label: "Realtime", value: "Socket.IO" },
-      { label: "Status", value: "Live Demo" },
+      { label: "Tests", value: "Hidden cases" },
     ],
     workflow: [
       {
         label: "01",
-        title: "Problem Discovery",
-        detail: "Filterable problem catalog with difficulty tags, constraints, and sample test cases.",
+        title: "Choose a challenge",
+        detail: "Developers filter problems by difficulty and review the constraints and sample tests.",
       },
       {
         label: "02",
-        title: "In-Browser Authoring",
-        detail: "Full syntax-highlighted Monaco editor with fast state synchronization and theme support.",
+        title: "Write a solution",
+        detail: "The selected problem opens alongside a Monaco editor where developers write and submit code.",
       },
       {
         label: "03",
-        title: "Judging Engine",
-        detail: "Express REST backend validates submissions securely against hidden server-side test cases.",
+        title: "Check the submission",
+        detail: "The Express backend runs the submission against hidden tests and returns a verdict.",
       },
       {
         label: "04",
-        title: "Live Leaderboard",
-        detail: "Socket.IO pushes accepted verdicts and rank shifts to connected participants in real time.",
+        title: "Update the leaderboard",
+        detail: "When a solution passes, Socket.IO sends the result and updated rankings to connected participants.",
       },
     ],
   },
@@ -609,6 +610,7 @@ export const EDUCATION: EducationItem[] = [
 export const HACKATHONS = [
   {
     title: "Hack Front",
+    milestone: "Built Kirova AI with Team Sudarshan to help technicians investigate equipment faults.",
     location: "IIIT Delhi",
     photos: [
       { src: "/hackathons/front-12.webp", ratio: "16 / 9", alt: "Hack Front group portrait outside IIIT Delhi" },
@@ -627,6 +629,7 @@ export const HACKATHONS = [
   },
   {
     title: "Binary Hacks 4.0",
+    milestone: "Competed with Team Amogh at RKGIT.",
     location: "RKGIT Ghaziabad",
     photos: [
       { src: "/hackathons/binary-1.webp", ratio: "4 / 3", alt: "Team Amogh at Binary Hacks 4.0" },
@@ -637,6 +640,7 @@ export const HACKATHONS = [
   },
   {
     title: "Hacknovate 7.0",
+    milestone: "Collaborated with teammates at ABESIT during Hacknovate 7.0.",
     location: "ABESIT Ghaziabad",
     photos: [
       { src: "/hackathons/hacknovate-4.webp", ratio: "4 / 3", alt: "Group photo in front of the Hacknovate 7.0 banner" },
