@@ -1,0 +1,10 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 35" fill="#fff" fill-rule="evenodd" role="img" aria-labelledby="title">
+  <title id="title">PRANJAL.</title>
+  <path fill="#ff4632" d="M0 1h13c8 0 13 4 13 12S21 25 13 25H8.5v9H0zM8.5 8v10H13c3 0 4.5-2 4.5-5S16 8 13 8z"/>
+  <path d="M29 1h14c8 0 13 4 13 11.5 0 5-2.2 8.2-6 10L57 34h-9.7l-5.8-10.2h-4V34H29zM37.5 8v9H43c2.8 0 4.3-1.6 4.3-4.5S45.8 8 43 8z"/>
+  <path id="a" d="M58 34 69.5 1H80l11.5 33h-9l-2-6.5H69L67 34zm13-13h7.5l-3.75-12z"/>
+  <path d="M94 34V1h7.4L114 19V1h8.3v33h-7.4l-12.6-18v18zM142 1h8.5v22c0 7.6-5.2 11.7-12.8 11.7S125 30.6 125 23h8.3c0 3.1 1.5 4.6 4.3 4.6 2.9 0 4.4-1.7 4.4-4.9z"/>
+  <use href="#a" x="94"/>
+  <path d="M188 1h8.5v25.7H206V34h-18z"/>
+  <circle cx="212" cy="30.3" r="4"/>
+</svg>
