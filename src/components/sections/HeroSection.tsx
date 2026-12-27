@@ -3,8 +3,8 @@
 import type { PointerEvent } from "react";
 import { motion, useReducedMotion, useSpring, useTransform, useMotionTemplate } from "framer-motion";
 import { SiReact, SiTypescript, SiNodedotjs } from "react-icons/si";
-import { ArrowDownRight, FileText, Mail, MapPin } from "lucide-react";
-import { FaGithub } from "react-icons/fa6";
+import { ArrowDownRight, FileText, MapPin } from "lucide-react";
+import { SocialLinks } from "../SocialLinks";
 import { PROFILE } from "@/data/portfolio";
 import styles from "./HeroSection.module.css";
 
@@ -87,10 +87,7 @@ export function HeroSection({ ready, portrait, onOpenResume }: HeroProps) {
             </button>
           </div>
           <div className={styles.links}>
-            <a href="#contact"><Mail size={17} aria-hidden /> Get in touch</a>
-            <a href={PROFILE.socials.github} target="_blank" rel="noopener noreferrer">
-              <FaGithub size={17} aria-hidden /> GitHub
-            </a>
+            <SocialLinks />
           </div>
         </motion.div>
       </div>

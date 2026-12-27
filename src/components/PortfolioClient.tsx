@@ -13,7 +13,6 @@ import { WorkSection } from "@/components/sections/WorkSection";
 import { EducationSection } from "@/components/sections/EducationSection";
 import { HackathonSection } from "@/components/sections/HackathonSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
-import { GitHubSection } from "@/components/sections/GitHubSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { Footer } from "@/components/Footer";
 
@@ -61,7 +60,6 @@ export function PortfolioClient({ portrait, screenshots, internshipCover }: {
         <EducationSection />
         <HackathonSection />
         <ProjectsSection screenshots={screenshots} />
-        <GitHubSection />
         <ContactSection />
       </main>
 
