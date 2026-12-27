@@ -21,17 +21,17 @@
 :global(.dark) .intro {
   background: radial-gradient(ellipse at 90% 115%, #8d2118, transparent 68%), #100e10;
 }
-.waves {
-  position: absolute;
-  z-index: -1;
-  inset: auto 0 0;
-  width: 100%;
-  height: 32%;
-  fill: none;
-  stroke: var(--accent);
-  opacity: .34;
-  mask-image: linear-gradient(115deg, transparent 18%, black 100%);
+.cover {
+  order: 1;
+  width: calc(100% + 2 * clamp(20px, 3.5vw, 52px));
+  max-width: none;
+  align-self: center;
+  height: auto;
+  margin-top: auto;
+  margin-bottom: clamp(-52px, -3.5vw, -20px);
+  pointer-events: none;
 }
+:global(.dark) .cover { filter: brightness(.84); }
 .status {
   display: flex;
   align-items: center;
@@ -41,10 +41,10 @@
   color: var(--ink-secondary);
 }
 .status span { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 4px #10b98120; }
-.title { font: 800 clamp(52px,6vw,84px)/1.08 Manrope,sans-serif; letter-spacing: -.065em; margin: 24px 0 16px; }
+.title { font: 800 clamp(52px,6vw,84px)/1.08 Manrope,sans-serif; letter-spacing: -.065em; margin: 18px 0 14px; }
 .title em { font: italic 400 1.12em/1 "Instrument Serif",Georgia,serif; color: var(--accent); }
 .summary { max-width: 36ch; line-height: 1.7; color: var(--ink-secondary); font-size: clamp(16px,1.3vw,18px); }
-.details { margin: 34px 0 38px; max-width: 100%; padding-top: 20px; border-top: 1px solid var(--border-strong); }
+.details { margin: 24px 0 12px; max-width: 100%; padding-top: 20px; border-top: 1px solid var(--border-strong); }
 .form { display: grid; gap: 22px; font-size: 14px; align-content: center; }
 .form label, .topics legend { font-weight: 600; }
 .topics { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }

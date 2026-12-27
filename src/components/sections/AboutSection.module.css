@@ -13,7 +13,8 @@
   min-height: 100svh;
   display: grid;
   align-items: center;
-  padding: 110px 0 100px;
+  padding-block: 110px 100px;
+  grid-template-columns: minmax(0, 1fr);
 }
 :global(.dark) .section {
   --paper: #0a0a0c;
@@ -24,8 +25,7 @@
   --red: #ff7268;
 }
 .layout {
-  width: min(90%, 1280px);
-  margin: auto;
+  width: 100%;
   display: grid;
   grid-template-columns: minmax(0,1fr) minmax(0,.95fr);
   align-items: center;
@@ -75,26 +75,10 @@
 }
 @keyframes reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (max-width: 960px) {
-  .layout { grid-template-columns: minmax(0,1fr); max-width: 620px; }
+  .layout { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 480px) {
   .actions a { padding-inline: 10px; font-size: 13px; flex: 1 1 auto; }
   .tabs button { font-size: 13px; }
   .meta,.links { column-gap: 14px; font-size: 12px; }
-}
-.notes {
-  width: min(90%,1280px);
-  margin: 32px auto 0;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 184px;
-  color: var(--sub);
-  font-size: 14px;
-  line-height: 1.65;
-}
-.notes strong { display: block; margin-bottom: 4px; color: var(--text); font: 750 16px Manrope,sans-serif; }
-@media (max-width: 960px) {
-  .notes { max-width: 620px; grid-template-columns: 1fr; gap: 20px; }
 }

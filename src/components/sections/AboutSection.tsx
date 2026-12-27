@@ -1,8 +1,8 @@
 ﻿"use client";
 
+import { FaGithub } from "react-icons/fa6";
 import { useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Download, MapPin, Maximize2, Check } from "lucide-react";
-import { FaGithub } from "react-icons/fa6";
 import { PROFILE, PROJECTS, SKILLS } from "@/data/portfolio";
 import { SkillIcon, resolveSkillIconId } from "../SkillIcon";
 import { ProjectCover } from "./ProjectCover";
@@ -49,7 +49,6 @@ export function AboutSection({ screenshots }: { screenshots: Record<string, stri
             <a href={PROFILE.resumePath} download="Pranjal-Singh-Resume.pdf"><Download size={16} /> Download Résumé</a>
           </div>
           <div className={styles.links}>
-            <a href="#github"><FaGithub /> GitHub activity</a>
             <a href="#hackathons">Hackathon journey <ArrowDownRight size={15} /></a>
           </div>
         </div>
@@ -84,10 +83,6 @@ export function AboutSection({ screenshots }: { screenshots: Record<string, stri
             </div>
           </div>
         </article>
-      </div>
-      <div className={styles.notes}>
-        <p><strong>Currently building</strong> This portfolio in Next.js, with interactive project previews and a monthly GitHub activity chart.</p>
-        <p><strong>Beyond coding</strong> I meet other developers at hackathons and work in teams on challenges like industrial maintenance at Hack Front.</p>
       </div>
     </section>
   );

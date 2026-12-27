@@ -86,8 +86,8 @@ export const PROFILE = {
   resumePath: "/resume.pdf", // Drop your resume at public/resume.pdf
   socials: {
     github: "https://github.com/pranjal752",
-    linkedin: "https://www.linkedin.com", // Update with your LinkedIn URL
-    x: "https://x.com", // Update with your X/Twitter URL
+    linkedin: "https://www.linkedin.com/in/pranjal-singh-918b43332",
+    x: "https://x.com/Pranjal17483406",
     leetcode: "https://leetcode.com", // Update with your LeetCode URL
     email: `mailto:${email}`,
   },
@@ -704,6 +704,5 @@ export const NAV_ITEMS = [
   { id: "education", label: "Education" },
   { id: "hackathons", label: "Hackathons" },
   { id: "projects", label: "Projects" },
-  { id: "github", label: "GitHub" },
   { id: "contact", label: "Contact" },
 ];

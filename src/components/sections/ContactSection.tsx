@@ -31,10 +31,26 @@ export function ContactSection() {
     <section id="contact" aria-labelledby="contact-heading" className="mx-auto max-w-[1260px] px-4 sm:px-8 pt-28 pb-28">
       <div className={styles.panel}>
         <div className={styles.intro}>
-          <svg className={styles.waves} viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true">
-            {Array.from({ length: 22 }, (_, i) => (
-              <path key={i} d={`M-10 ${60+i*6} C180 ${220-i*5} 360 ${-90+i*12} 620 ${70+i*6}`} />
-            ))}
+          <svg className={styles.cover} viewBox="0 0 600 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="contact-sun" x2="0" y2="1">
+                <stop stopColor="#ff6948" />
+                <stop offset="1" stopColor="#ffb781" />
+              </linearGradient>
+            </defs>
+            <circle cx="470" cy="131" r="72" fill="url(#contact-sun)" />
+            <path fill="#f78d70" opacity=".38" d="M0 135 83 99 146 132 256 93 331 125 399 100 472 129 600 67V200H0Z" />
+            <path fill="#e85139" opacity=".72" d="M0 118 101 155 207 129 293 153 388 125 453 142 600 91V200H0Z" />
+            <path fill="#ae2525" d="M0 151 95 178 163 160 280 182 417 149 479 158 600 115V200H0Z" />
+            <path fill="#611922" d="M0 172 131 189 198 182 316 200 432 174 501 178 600 145V200H0Z" />
+            <path d="M-8 73C108 40 178 130 206 79C233 29 153 49 188 80S285 75 330 45"
+              fill="none" stroke="var(--accent)" strokeWidth="2" strokeDasharray="5 7" strokeLinecap="round" />
+            <g transform="translate(340 4)">
+              <path fill="#ec3927" d="M0 29 94 0 57 65 35 42Z" />
+              <path fill="#921621" d="M31 40 94 0 41 46 31 61Z" />
+              <path fill="#ff8060" d="M31 61 41 46 48 52Z" />
+              <path fill="#ff6243" d="M0 29 94 0 31 40Z" />
+            </g>
           </svg>
           <p className={styles.status}><span />Open to opportunities</p>
           <h2 id="contact-heading" className={styles.title}>
