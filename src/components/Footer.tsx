@@ -1,4 +1,5 @@
-﻿import { ArrowUp, ArrowUpRight } from "lucide-react";
+﻿import { ArrowUp } from "lucide-react";
+import { SocialLinks } from "./SocialLinks";
 import { PROFILE } from "@/data/portfolio";
 
 export function Footer() {
@@ -10,8 +11,7 @@ export function Footer() {
         </p>
         <nav aria-label="Footer" className="flex flex-wrap items-center gap-5 sm:gap-8 text-sm font-medium">
           <a className="hover:text-[var(--accent)]" href="#projects">Projects</a>
-          <a className="inline-flex gap-1 hover:text-[var(--accent)]" href={PROFILE.socials.github}>GitHub <ArrowUpRight size={16}/></a>
-          <a href="#home" className="inline-flex gap-2 items-center hover:text-[var(--accent)]">Back to top <ArrowUp size={16}/></a>
+          <SocialLinks />
         </nav>
       </div>
     </footer>

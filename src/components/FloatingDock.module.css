@@ -1,0 +1,70 @@
+﻿.dock {
+  position: fixed;
+  z-index: 40;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  padding: 7px;
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--surface-solid) 76%, transparent);
+  backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: 0 8px 28px #10102020, inset 0 1px #ffffff52;
+}
+.link {
+  cursor: pointer;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 14vw, 54px);
+  height: 46px;
+  border-radius: 14px;
+}
+button.link { margin-left: 12px; }
+button.link::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  height: 30px;
+  width: 1px;
+  background: var(--border-strong);
+}
+.link span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: white;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 2px #ffffff57, inset 0 -1px 2px #0002, 0 2px 4px #0002;
+  transform-origin: bottom;
+}
+.github { background: linear-gradient(#42434c, #101116); }
+.linkedin { background: linear-gradient(#279cec, #065db4); }
+.twitter { background: linear-gradient(#292929, #000); }
+.mail { background: linear-gradient(#ff7260, #d7191d); }
+.link::after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: calc(100% + 17px);
+  width: max-content;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 600 12px/1.4 Manrope, sans-serif;
+  opacity: 0;
+  pointer-events: none;
+}
+.link:focus-visible::after { opacity: 1; }
+@media (hover: hover) {
+  .link:hover::after { opacity: 1; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .link span { transition: transform 180ms ease-out; }
+  .link::after { bottom: calc(100% + 28px); transition: opacity 140ms; }
+  .link:hover + .link span, .link:has(+ .link:hover) span { transform: scale(1.1); }
+  .link:hover span { transform: translateY(-4px) scale(1.35); }
+}
