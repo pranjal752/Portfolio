@@ -1,22 +1,18 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { usePortfolioTheme } from "./ThemeProvider";
-import { Moon, Sun, Menu, X } from "lucide-react";
+import { ThemeSwitch } from "./ThemeSwitch";
+import { Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "@/data/portfolio";
+import { SocialLinks } from "./SocialLinks";
 import { cn } from "@/lib/utils";
 
 export function Header() {
   const [activeSection, setActiveSection] = useState("home");
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const { resolvedTheme, toggleTheme } = usePortfolioTheme();
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,7 +34,6 @@ export function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const isDark = mounted ? resolvedTheme === "dark" : true;
 
   return (
     <header
@@ -62,34 +57,12 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <div className="hidden lg:flex"><SocialLinks compact /></div>
           <a href="#contact" onClick={() => setMobileOpen(false)}
-            className="rounded-full text-white bg-[#dc2626] border border-transparent px-3 py-2 text-[10px] font-bold uppercase hover:bg-red-600">
+            className="hidden min-[390px]:inline-flex rounded-full text-white bg-[#dc2626] border border-transparent px-3 py-2 text-[10px] font-bold uppercase hover:bg-red-600">
             Let&rsquo;s talk
           </a>
-          {/* Theme toggle */}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
-            className="relative flex h-9 w-9 items-center justify-center rounded-full border border-black/15 dark:border-white/20 dark:text-white hover:border-red-500/40 transition-colors cursor-pointer overflow-hidden"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={isDark ? "moon" : "sun"}
-                initial={{ rotate: -65, scale: 0.5, opacity: 0 }}
-                animate={{ rotate: 0, scale: 1, opacity: 1 }}
-                exit={{ rotate: 65, scale: 0.5, opacity: 0 }}
-                transition={{ duration: 0.22 }}
-                className="flex items-center justify-center"
-              >
-                {isDark ? (
-                  <Sun className="w-4 h-4 text-red-400" />
-                ) : (
-                  <Moon className="w-4 h-4 text-red-700" />
-                )}
-              </motion.span>
-            </AnimatePresence>
-          </button>
+          <ThemeSwitch />
 
           {/* Mobile Menu button */}
           <button
@@ -135,6 +108,9 @@ export function Header() {
                 </a>
               );
             })}
+            <div className="col-span-full flex justify-center gap-2 border-t border-[var(--border)] pt-2">
+              <SocialLinks compact />
+            </div>
           </motion.nav>
         )}
       </AnimatePresence>

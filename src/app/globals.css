@@ -221,6 +221,10 @@ body {
   flex-direction: column;
   justify-content: center;
   padding-block: clamp(6.5rem, 12svh, 10rem) clamp(7rem, 12svh, 10rem);
+}
+
+.portfolio-screen,
+#about {
   padding-inline: max(clamp(1.25rem, 5vw, 6rem), (100% - 90rem) / 2);
 }
 
@@ -278,10 +282,6 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
-#github {
-  background: radial-gradient(ellipse at top right, var(--accent-soft), transparent 48%), var(--bg);
-  border-bottom: 1px solid var(--border);
-}
 #education {
   background: linear-gradient(125deg, #eef3f7, #fbfcfd);
 }
@@ -291,45 +291,19 @@ body {
 
 /* Reveal the new palette without moving text, images or fixed controls. */
 @media (prefers-reduced-motion: no-preference) {
-  html[data-theme-slide] {
-    --slide-start: inset(0 100% 0 0);
-    --slide-end: inset(0);
-  }
-  html[data-theme-slide="home"] {
-    --slide-start: circle(0% at 72% 45%);
-    --slide-end: circle(125% at 72% 45%);
-  }
-  html[data-theme-slide="about"] { --slide-start: inset(0 100% 0 0); }
-  html[data-theme-slide="skills"] { --slide-start: inset(50% 0); }
-  html[data-theme-slide="work"] {
-    --slide-start: polygon(-30% 0, 0 0, -30% 100%, -30% 100%);
-    --slide-end: polygon(-30% 0, 130% 0, 100% 100%, -30% 100%);
-  }
-  html[data-theme-slide="education"] { --slide-start: inset(0 0 100% 0); }
-  html[data-theme-slide="hackathons"] { --slide-start: inset(0 0 0 100%); }
-  html[data-theme-slide="projects"] { --slide-start: inset(0 50%); }
-  html[data-theme-slide="github"] { --slide-start: inset(100% 0 0); }
-  html[data-theme-slide="contact"] {
-    --slide-start: circle(0% at 25% 70%);
-    --slide-end: circle(125% at 25% 70%);
-  }
-
-  html[data-theme-slide]::view-transition-old(root),
-  html[data-theme-slide]::view-transition-new(root) {
+  html[data-theme-bubble]::view-transition-old(root),
+  html[data-theme-bubble]::view-transition-new(root) {
     animation: none;
     mix-blend-mode: normal;
   }
-  html.dark[data-theme-slide]::view-transition-new(root),
-  html.light[data-theme-slide]::view-transition-old(root) {
+
+  html[data-theme-bubble]::view-transition-new(root) {
     z-index: 1;
-    animation: section-reveal 480ms cubic-bezier(.4, 0, .2, 1) both;
-  }
-  html.light[data-theme-slide]::view-transition-old(root) {
-    animation-direction: reverse;
+    animation: theme-bubble 580ms cubic-bezier(.22, .65, .3, 1) both;
   }
 }
 
-@keyframes section-reveal {
-  from { clip-path: var(--slide-start); }
-  to { clip-path: var(--slide-end); }
+@keyframes theme-bubble {
+  from { clip-path: circle(0px at var(--bubble-origin)); }
+  to { clip-path: circle(var(--bubble-radius) at var(--bubble-origin)); }
 }
